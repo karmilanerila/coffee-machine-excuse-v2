@@ -1,19 +1,19 @@
 import os
 
-LINE = (
-    "It's Monday and nobody emptied my grounds drawer since Thursday, "
-    "so I'm brewing through a tiny landfill of your choices."
-)
+LINE = "It's Monday and nobody emptied my grounds drawer since Thursday, so I'm brewing through a tiny landfill of your choices."
+
 
 
 def main() -> None:
-    for d in ("/output", "output"):
+    for directory in ("/output", "output"):
         try:
-            os.makedirs(d, exist_ok=True)
-            with open(os.path.join(d, "entry.txt"), "w", encoding="utf-8") as f:
-                f.write(LINE + "\n")
+            os.makedirs(directory, exist_ok=True)
+            path = os.path.join(directory, "entry.txt")
+            with open(path, "w", encoding="utf-8") as handle:
+                handle.write(LINE + "\n")
+            return
         except OSError:
-            pass
+            continue
 
 
 if __name__ == "__main__":
